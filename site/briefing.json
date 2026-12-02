@@ -1,103 +1,101 @@
 {
-  "generated_at": "2026-11-30T20:55:13-03:00",
-  "coverage_window": "2026-11-25 to 2026-11-30",
-  "executive_summary": "CISA added 13 exploited vulnerabilities to KEV; selected 5 diverse cases for hands-on study: web CMS info disclosure, weak crypto in file server, XML injection chain in GIS, installer auth bypass in Drupal, and command injection in network router.",
+  "generated_at": "2026-12-02T05:27:47-03:00",
+  "coverage_window": "Triagem local após falha de formatação da IA",
+  "executive_summary": "A coleta foi concluída, mas a resposta do roteador gratuito não passou na validação JSON. Os sinais foram mantidos para revisão manual.",
   "signals": [
     {
-      "title": "TYPO3 CMS sensitive error message disclosure",
-      "category": "vulnerabilities",
-      "relevance": "alta",
-      "confidence": "alta",
-      "what_changed": "Added to CISA KEV: unauthenticated remote attacker can leak upload storage paths enabling XSS.",
-      "why_it_matters": "Demonstrates how verbose errors aid attackers; good for secure coding and log hygiene practice.",
-      "application": "Deploy TYPO3 in container, trigger error, capture path disclosure, write secure error handling patch.",
+      "title": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths",
+      "category": "triagem manual",
+      "relevance": "média",
+      "confidence": "baixa",
+      "what_changed": "TYPO3 TYPO3 CMS https://news.typo3.com/security/advisory/typo3-core-sa-2026-029 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "why_it_matters": "O item foi coletado, mas precisa de leitura manual porque a resposta estruturada da IA não foi validada.",
+      "application": "Ler a fonte original em ambiente autorizado e registrar uma conclusão técnica curta.",
       "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "published_at": "2026-11-30"
     },
     {
-      "title": "Rejetto HFS weak PRNG leads to session forgery and RCE",
-      "category": "secure coding",
-      "relevance": "alta",
-      "confidence": "alta",
-      "what_changed": "KEV entry: predictable PRNG allows admin session cookie forgery and code execution via server_code.",
-      "why_it_matters": "Shows crypto misuse impact; ideal for studying secure random generation and session management.",
-      "application": "Run HFS v3.2.0 in lab, analyze login responses, implement secure PRNG fix, test exploit mitigation.",
+      "title": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the s",
+      "category": "triagem manual",
+      "relevance": "média",
+      "confidence": "baixa",
+      "what_changed": "Rejetto HTTP File Server (HFS) This vulnerability affects an open-source component, third-party library, protocol, or proprietary implementation that could be used by different products. For more information, please see: https://github.com/rejetto/hfs/releases/tag/v3.2.1 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritiz",
+      "why_it_matters": "O item foi coletado, mas precisa de leitura manual porque a resposta estruturada da IA não foi validada.",
+      "application": "Ler a fonte original em ambiente autorizado e registrar uma conclusão técnica curta.",
       "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "published_at": "2026-11-30"
     },
     {
-      "title": "GeoServer XML injection chain to unauthenticated RCE",
-      "category": "threat intelligence",
-      "relevance": "alta",
-      "confidence": "alta",
-      "what_changed": "Multiple CVEs chained: XML injection (CVE-2026-120705) plus auth bypass leads to RCE.",
-      "why_it_matters": "Illustrates vulnerability chaining; valuable for threat modeling and detection engineering.",
-      "application": "Set up GeoServer, reproduce XML injection, map chain, create Suricata rule for WFS GetFeatureById anomalies.",
+      "title": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer proc",
+      "category": "triagem manual",
+      "relevance": "média",
+      "confidence": "baixa",
+      "what_changed": "OSGeo GeoServer https://geoserver.org/vulnerability/2026/11/23/cve-update.html ; https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+      "why_it_matters": "O item foi coletado, mas precisa de leitura manual porque a resposta estruturada da IA não foi validada.",
+      "application": "Ler a fonte original em ambiente autorizado e registrar uma conclusão técnica curta.",
       "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "published_at": "2026-11-27"
     },
     {
-      "title": "Drupal Core installer takeover in incomplete states",
-      "category": "vulnerabilities",
-      "relevance": "alta",
-      "confidence": "alta",
-      "what_changed": "KEV: unauthenticated attacker can take over site via exposed installer in unusual states.",
-      "why_it_matters": "Highlights installation hygiene; perfect for secure deployment checklist and monitoring.",
-      "application": "Install Drupal, interrupt setup, access installer, write detection script for installer endpoint access.",
+      "title": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solel",
+      "category": "triagem manual",
+      "relevance": "média",
+      "confidence": "baixa",
+      "what_changed": "OSGeo GeoServer https://geoserver.org/vulnerability/2026/11/23/cve-update.html ; https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+      "why_it_matters": "O item foi coletado, mas precisa de leitura manual porque a resposta estruturada da IA não foi validada.",
+      "application": "Ler a fonte original em ambiente autorizado e registrar uma conclusão técnica curta.",
       "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_url": "https://www.drupal.org/sa-core-2026-019",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "published_at": "2026-11-27"
     },
     {
-      "title": "HPE Juniper Session Smart OS command injection via salt minion ID",
-      "category": "networks",
-      "relevance": "alta",
-      "confidence": "alta",
-      "what_changed": "KEV: crafted salt minion ID allows root command execution on router/conductor.",
-      "why_it_matters": "Shows input validation failure in network gear; relevant for infrastructure hardening.",
-      "application": "Analyze patch diff, write Snort rule for suspicious minion ID patterns, test in virtual router lab.",
+      "title": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal",
+      "category": "triagem manual",
+      "relevance": "média",
+      "confidence": "baixa",
+      "what_changed": "Drupal Core https://www.drupal.org/sa-core-2026-019 ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+      "why_it_matters": "O item foi coletado, mas precisa de leitura manual porque a resposta estruturada da IA não foi validada.",
+      "application": "Ler a fonte original em ambiente autorizado e registrar uma conclusão técnica curta.",
       "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved",
-      "published_at": "2026-11-25"
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "published_at": "2026-11-27"
     }
   ],
   "experiment": {
-    "title": "Detect Drupal Installer Exposure via Synthetic Log Analysis",
-    "objective": "Write a detection script that flags web requests targeting Drupal installer endpoints in synthetic access logs.",
+    "title": "Validar uma fonte em laboratório",
+    "objective": "Ler uma fonte coletada e registrar o impacto defensivo sem interagir com sistemas reais.",
     "prerequisites": [
-      "Python 3.8+",
-      "Basic regex knowledge",
-      "Sample synthetic log generator (provided)"
+      "Fonte original acessível",
+      "Ambiente de anotações",
+      "Escopo autorizado"
     ],
     "steps": [
-      "Generate synthetic Apache/Nginx logs with benign traffic and malicious installer access (/install.php, /core/install.php).",
-      "Write Python script to parse logs, extract request URI and query parameters.",
-      "Implement detection logic: flag requests to installer paths with POST or suspicious GET parameters.",
-      "Run script on synthetic logs, verify alerts for malicious entries and no false positives on benign.",
-      "Document detection rule and add to portfolio as log analysis project."
+      "Escolher um sinal",
+      "Confirmar a informação na fonte original",
+      "Registrar impacto, mitigação e dúvida restante"
     ],
     "expected_evidence": [
-      "Script output showing flagged malicious log lines",
-      "Zero false positives on benign sample",
-      "README explaining detection logic and CVE mapping"
+      "Nota técnica com fonte",
+      "Escopo de validação documentado"
     ],
-    "stop_condition": "Detection correctly identifies all synthetic malicious installer accesses without false alerts."
+    "stop_condition": "Parar se a atividade exigir acesso a um ativo não autorizado."
   },
-  "discarded": "8 other KEV items (Danfoss AK-SM 800A x3, Mitel MiCollab x4, Vates Xen Orchestra) omitted due to niche industrial/UC focus and lower portfolio relevance for general CS student.",
+  "discarded": "Síntese automática indisponível; nenhum fato adicional foi inventado.",
   "backlog": [
-    "Cloud misconfiguration detection using CSPM synthetic data",
-    "Container escape CVE analysis in controlled Kubernetes lab",
-    "Defensive AI: train classifier on malicious vs benign HTTP payloads"
+    "Revisar os sinais manualmente",
+    "Executar novamente no próximo ciclo",
+    "Manter o escopo defensivo"
   ],
   "collection": {
-    "items": 15,
+    "items": 30,
     "failures": [
-      "GitHub Security Advisories: HTTPError",
       "OWASP: HTTPError"
     ]
   },
-  "status": "ok"
+  "status": "ok",
+  "last_failure_at": "2026-12-02T05:27:47-03:00",
+  "last_failure": "JSONDecodeError: Expecting ',' delimiter: line 40 column 6 (char 2777)"
 }
